@@ -9,6 +9,7 @@ payload:
   - DOMAIN-SUFFIX,ubuntu.com
   - DOMAIN-SUFFIX,nvidia.com
   - DOMAIN-SUFFIX,1password.com
+  - DOMAIN-SUFFIX,1passwordusercontent.com
   - DOMAIN-SUFFIX,ezvizlife.com
   - DOMAIN-SUFFIX,panopto.eu
   # 腾讯云海外节点（WeChat CDN）

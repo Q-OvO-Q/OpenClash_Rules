@@ -72,9 +72,6 @@ payload:
   - DOMAIN-SUFFIX,px-cloud.net
   - DOMAIN-SUFFIX,px-cdn.net
   - DOMAIN-SUFFIX,perimeterx.net
-  # 网页里的 WebRTC 会向 STUN 服务器问「我的公网 IP 是什么」，风控脚本读得到这个结果。
-  # 谷歌的 STUN 原来跟着谷歌服务组走香港；端口 3478 / 5349 的 STUN 在 ini 末尾已经指到这个组
-  - DOMAIN-REGEX,^stun[0-9]*\.l\.google\.com$
   # 客服聊天 Intercom：它按你的 IP 记下国家，客服后台直接看得到。Claude 的帮助中心和客服用它，原来走香港（Claude 不支持的地区）
   - DOMAIN-SUFFIX,intercom.io
   - DOMAIN-SUFFIX,intercom.com
