@@ -9,7 +9,7 @@
 # Visa / 万事达的域名很多，没有写在这里，在 ini 里用上游列表（geosite:visa / mastercard）指到同一个组。
 # PayPal 也是英美共用，但模板里它本来就有自己的「💳 PayPal」组，可以单独切换，所以不在这里。
 # Forter 故意不放：日志里它只跟着 Adobe、Fiverr 这类普通网站出现，放进来反而让这些网站分成两个出口。
-# Sift、Intercom 只跟 Claude 有关系，在 ini 里归 Claude 组。
+# Sift、Intercom、hCaptcha 跟着 Claude，在 ini 里归 Claude 组。
 # Sardine、Riskified、nSure、Fingerprint、Oscilar、HUMAN、Persona 只跟加密货币出现，放在 Crypto.yaml（固定英国）：
 # 放这里的话，你把这个组切到美国时，它们会跟着变美国，和加密货币对不上。
 #
@@ -67,6 +67,3 @@ payload:
   - DOMAIN-SUFFIX,lpsnmedia.net
   # 汇丰美国 App 用它查「你的出口 IP」，要和银行同一个出口
   - DOMAIN,ipv4.icanhazip.com
-  # 人机验证：网站会把「你答题时的 IP」和「你访问网站的 IP」对比，不一致就判失败或提高风险分。
-  # hCaptcha 日志里跟着 Claude、加密货币、Stripe 付款页出现，三家都是英国，但没有哪个组正好合适，留在这里（默认英国）
-  - DOMAIN-SUFFIX,hcaptcha.com
