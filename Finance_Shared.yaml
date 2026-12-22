@@ -9,7 +9,9 @@
 # Visa / 万事达的域名很多，没有写在这里，在 ini 里用上游列表（geosite:visa / mastercard）指到同一个组。
 # PayPal 也是英美共用，但模板里它本来就有自己的「💳 PayPal」组，可以单独切换，所以不在这里。
 # Forter 故意不放：日志里它只跟着 Adobe、Fiverr 这类普通网站出现，放进来反而让这些网站分成两个出口。
-# Sift 只跟着 Claude App 出现，在 ini 里归 Claude 组。
+# Sift、Intercom 只跟 Claude 有关系，在 ini 里归 Claude 组。
+# Sardine、Riskified、nSure、Fingerprint、Oscilar、HUMAN、Persona 只跟加密货币出现，放在 Crypto.yaml（固定英国）：
+# 放这里的话，你把这个组切到美国时，它们会跟着变美国，和加密货币对不上。
 #
 # 还有别的机构你两边都有账户：把它的域名加到这份里即可。这份排在英国名单和上游分类前面，会先被接走（Wise、Stripe 这类上游已有的也一样）。
 payload:
@@ -33,9 +35,6 @@ payload:
   - DOMAIN-SUFFIX,marqeta.com
  
   # ---- 3. 风控 / 身份验证厂商 ----
-  - DOMAIN-SUFFIX,sardine.ai
-  - DOMAIN-SUFFIX,riskified.com
-  - DOMAIN-SUFFIX,nsureapi.com
   - DOMAIN-SUFFIX,online-metrix.net
   - DOMAIN-SUFFIX,threatmetrix.com
   - DOMAIN-SUFFIX,iovation.com
@@ -53,25 +52,18 @@ payload:
   - DOMAIN-SUFFIX,veriff.com
   - DOMAIN-SUFFIX,veriff.me
   - DOMAIN-SUFFIX,sumsub.com
-  - DOMAIN-SUFFIX,withpersona.com
   - DOMAIN-SUFFIX,trulioo.com
-  # 设备指纹 / App 防护 / 风控决策：Fingerprint、Zimperium（汇丰）、Licel、Oscilar（Uphold）
-  - DOMAIN-SUFFIX,fpjs.io
-  - DOMAIN-SUFFIX,fpjscdn.net
-  - DOMAIN-SUFFIX,fpcdn.io
-  - DOMAIN-SUFFIX,fptls.com
+  # App 防护：Zimperium、Licel（汇丰两边的 App 都用）
   - DOMAIN-SUFFIX,zimperium.com
   - DOMAIN-SUFFIX,licelus.com
-  - DOMAIN-SUFFIX,oscilar.com
+  # 汇丰的在线客服 LivePerson：英国、美国两边的 App 都用，客服后台看得到你的 IP。
+  # 模板直连名单把 liveperson.net 设成了直连（等于中国 IP），这份排在它前面，先接走
+  - DOMAIN-SUFFIX,liveperson.net
+  - DOMAIN-SUFFIX,liveperson.com
+  - DOMAIN-SUFFIX,lpsnmedia.net
   # 风控组件用来查「你的出口 IP」的网站：必须和风控厂商同一个出口，否则它查到的 IP 和自己看到的对不上
   - DOMAIN-SUFFIX,icanhazip.com
   - DOMAIN-SUFFIX,ipinfo.io
   # 人机验证：网站会把「你答题时的 IP」和「你访问网站的 IP」对比，不一致就判失败或提高风险分。
-  # 日志里 hCaptcha 和 HUMAN（PerimeterX）跟着 Stripe、Persona、Coinbase、Claude 出现，原来走香港
+  # hCaptcha 日志里跟着 Claude、加密货币、Stripe 付款页出现，三家都是英国，但没有哪个组正好合适，留在这里（默认英国）
   - DOMAIN-SUFFIX,hcaptcha.com
-  - DOMAIN-SUFFIX,px-cloud.net
-  - DOMAIN-SUFFIX,px-cdn.net
-  - DOMAIN-SUFFIX,perimeterx.net
-  # 客服聊天 Intercom：它按你的 IP 记下国家，客服后台直接看得到。Claude 的帮助中心和客服用它，原来走香港（Claude 不支持的地区）
-  - DOMAIN-SUFFIX,intercom.io
-  - DOMAIN-SUFFIX,intercom.com

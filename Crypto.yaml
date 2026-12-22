@@ -5,6 +5,20 @@
 # 只写上游 geosite:category-cryptocurrency 没收的（Kraken、Coinbase、mexc.com、币安、OKX 等上游已有，ini 里紧跟着这份引用了它）。
 # 又被识别成别的地区时：用完 App 后看 match_domains.txt，把那个时间点冒出来的陌生域名加进来。
 payload:
+  # 加密货币 App 调用的风控 / 设备指纹厂商（日志里只跟着 Kraken、Coinbase、Uphold、Deribit、Bridge 出现）。
+  # 它们看到的 IP 必须和交易所看到的是同一个国家，所以跟交易所走同一个组
+  - DOMAIN-SUFFIX,sardine.ai
+  - DOMAIN-SUFFIX,riskified.com
+  - DOMAIN-SUFFIX,nsureapi.com
+  - DOMAIN-SUFFIX,fpjs.io
+  - DOMAIN-SUFFIX,fpjscdn.net
+  - DOMAIN-SUFFIX,fpcdn.io
+  - DOMAIN-SUFFIX,fptls.com
+  - DOMAIN-SUFFIX,oscilar.com
+  - DOMAIN-SUFFIX,withpersona.com
+  - DOMAIN-SUFFIX,px-cloud.net
+  - DOMAIN-SUFFIX,px-cdn.net
+  - DOMAIN-SUFFIX,perimeterx.net
   # Kraken 母公司 Payward、Kraken 期货站
   - DOMAIN-SUFFIX,payward.com
   - DOMAIN-SUFFIX,cryptofacilities.com
