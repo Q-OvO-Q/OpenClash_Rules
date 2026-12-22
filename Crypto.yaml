@@ -19,6 +19,9 @@ payload:
   - DOMAIN-SUFFIX,px-cloud.net
   - DOMAIN-SUFFIX,px-cdn.net
   - DOMAIN-SUFFIX,perimeterx.net
+  # 风控组件用来查「你的出口 IP」的网站（日志里跟着 Coinbase、Uphold）
+  - DOMAIN-SUFFIX,icanhazip.com
+  - DOMAIN-SUFFIX,ipinfo.io
   # Kraken 母公司 Payward、Kraken 期货站
   - DOMAIN-SUFFIX,payward.com
   - DOMAIN-SUFFIX,cryptofacilities.com
@@ -58,3 +61,5 @@ payload:
   # Kraken 的客服页面、Coinbase 的设备识别
   - DOMAIN,kraken.zendesk.com
   - DOMAIN-SUFFIX,cb-device-intelligence.com
+  # Coinbase App 的备用域名
+  - DOMAIN-SUFFIX,elephant-blue.org

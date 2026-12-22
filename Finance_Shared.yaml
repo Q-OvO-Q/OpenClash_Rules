@@ -32,6 +32,8 @@ payload:
   - DOMAIN-SUFFIX,cardinalcommerce.com
   - DOMAIN-SUFFIX,arcot.com
   - DOMAIN-SUFFIX,plaid.com
+  # Plaid 页面里的反机器人检测 Foil
+  - DOMAIN-SUFFIX,usefoil.com
   - DOMAIN-SUFFIX,marqeta.com
  
   # ---- 3. 风控 / 身份验证厂商 ----
@@ -45,6 +47,8 @@ payload:
   - DOMAIN-SUFFIX,signifyd.com
   - DOMAIN-SUFFIX,nudatasecurity.com
   - DOMAIN-SUFFIX,biocatch.com
+  # BioCatch 实际用的域名（汇丰、巴克莱在用）；模板直连名单把它设成了直连，这份排在前面先接走
+  - DOMAIN-SUFFIX,we-stats.com
   - DOMAIN-SUFFIX,seon.io
   - DOMAIN-SUFFIX,onfido.com
   - DOMAIN-SUFFIX,jumio.com
@@ -61,9 +65,8 @@ payload:
   - DOMAIN-SUFFIX,liveperson.net
   - DOMAIN-SUFFIX,liveperson.com
   - DOMAIN-SUFFIX,lpsnmedia.net
-  # 风控组件用来查「你的出口 IP」的网站：必须和风控厂商同一个出口，否则它查到的 IP 和自己看到的对不上
-  - DOMAIN-SUFFIX,icanhazip.com
-  - DOMAIN-SUFFIX,ipinfo.io
+  # 汇丰美国 App 用它查「你的出口 IP」，要和银行同一个出口
+  - DOMAIN,ipv4.icanhazip.com
   # 人机验证：网站会把「你答题时的 IP」和「你访问网站的 IP」对比，不一致就判失败或提高风险分。
   # hCaptcha 日志里跟着 Claude、加密货币、Stripe 付款页出现，三家都是英国，但没有哪个组正好合适，留在这里（默认英国）
   - DOMAIN-SUFFIX,hcaptcha.com

@@ -106,6 +106,7 @@ payload:
   - DOMAIN-SUFFIX,affirm.com
   - DOMAIN-SUFFIX,adyen.com
   - DOMAIN-SUFFIX,checkout.com
+  - DOMAIN-SUFFIX,paddle.com
   - DOMAIN-SUFFIX,worldpay.com
   - DOMAIN-SUFFIX,gocardless.com
   - DOMAIN-SUFFIX,squareup.com
