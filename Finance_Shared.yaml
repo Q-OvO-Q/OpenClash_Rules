@@ -30,6 +30,7 @@ payload:
  
   # ---- 2. 付款验证 / 银行账户连接 / 发卡组件 ----
   - DOMAIN-SUFFIX,cardinalcommerce.com
+  - DOMAIN-SUFFIX,cardinaltrusted.com
   - DOMAIN-SUFFIX,arcot.com
   - DOMAIN-SUFFIX,plaid.com
   # Plaid 页面里的反机器人检测 Foil
@@ -44,12 +45,19 @@ payload:
   - DOMAIN-SUFFIX,accertify.com
   - DOMAIN-SUFFIX,inauth.com
   - DOMAIN-SUFFIX,kount.com
+  # Kount 实际收数据的域名
+  - DOMAIN-SUFFIX,kaxsdc.com
+  - DOMAIN-SUFFIX,kaptcha.com
   - DOMAIN-SUFFIX,signifyd.com
   - DOMAIN-SUFFIX,nudatasecurity.com
   - DOMAIN-SUFFIX,biocatch.com
   # BioCatch 实际用的域名（汇丰、巴克莱在用）；模板直连名单把它设成了直连，这份排在前面先接走
   - DOMAIN-SUFFIX,we-stats.com
   - DOMAIN-SUFFIX,seon.io
+  # SEON 实际收数据的域名：seondf.com / deviceinf.com / getdeviceinf.com 以及对应的 *resolver.com
+  - DOMAIN-KEYWORD,seondf
+  - DOMAIN-KEYWORD,deviceinf
+  - DOMAIN-SUFFIX,seondnsresolve.com
   - DOMAIN-SUFFIX,onfido.com
   - DOMAIN-SUFFIX,jumio.com
   - DOMAIN-SUFFIX,netverify.com

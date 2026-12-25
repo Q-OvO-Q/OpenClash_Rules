@@ -8,12 +8,17 @@ payload:
   - DOMAIN-SUFFIX,jetbrains.com
   - DOMAIN-SUFFIX,ubuntu.com
   - DOMAIN-SUFFIX,nvidia.com
+  # Windows 镜像、VS Code 安装包（单个几百 MB 到几 GB）
+  - DOMAIN-SUFFIX,download.prss.microsoft.com
   - DOMAIN-SUFFIX,1password.com
   - DOMAIN-SUFFIX,1passwordusercontent.com
   - DOMAIN-SUFFIX,ezvizlife.com
   - DOMAIN-SUFFIX,panopto.eu
-  # 腾讯云海外节点（WeChat CDN）
+  # 国内 App 直接连 IP 的香港 / 新加坡服务器：微信、美团（腾讯云），最后一条是网易
   - IP-CIDR,43.160.0.0/12,no-resolve
-  - IP-CIDR,101.32.112.0/20,no-resolve
-  - IP-CIDR,101.32.128.0/19,no-resolve
-  - IP-CIDR,101.32.160.0/20,no-resolve
+  - IP-CIDR,101.32.0.0/16,no-resolve
+  - IP-CIDR,129.226.0.0/16,no-resolve
+  - IP-CIDR,161.120.160.0/19,no-resolve
+  - IP-CIDR,43.156.222.0/24,no-resolve
+  - IP-CIDR,43.135.64.0/21,no-resolve
+  - IP-CIDR,103.129.252.0/24,no-resolve
